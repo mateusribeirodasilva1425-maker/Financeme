@@ -1,0 +1,225 @@
+:root {
+  --sidebar-width: 220px;
+  --sidebar-bg: #2e7d32;
+  --sidebar-text: #ffffff;
+}
+
+/* ==== BASE ==== */
+.sidebar-wrapper {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  transition: transform 0.6s ease-in-out, opacity 0.5s ease-in-out;
+  z-index: 1000;
+  overflow: hidden;
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sidebar-wrapper.closed {
+  transform: translateX(calc(-1 * var(--sidebar-width)));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidebar-wrapper .brand {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.sidebar-wrapper .brand img {
+  max-width: 40px;
+  height: auto;
+}
+
+.sidebar-wrapper nav {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-wrapper nav a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.sidebar-wrapper nav a .label {
+  margin-left: 3px; /* Distância máxima de 3px */
+  font-size: 0.95rem; /* Tamanho da letra um pouco menor */
+  position: relative;
+  top: -1px; /* Sobe um pouco */
+}
+
+/* Botão de toggle do sidebar (3 traçinhos) */
+.global-toggle {
+  position: fixed;
+  top: 12px; /* Sobe um pouco mais */
+  left: 12px;
+  z-index: 1001;
+  background: var(--primary, #1f7a1f);
+  color: white;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+.global-toggle:hover {
+  background: var(--primary-dark, #145214);
+  transform: scale(1.05);
+}
+
+body.sidebar-collapsed .global-toggle {
+  left: 12px;
+}
+
+.sidebar-wrapper i {
+  width: 20px;
+  text-align: center;
+  font-size: 18px;
+  margin-right: 5px; /* Reduz o espaço entre o ícone e o texto */
+}
+
+/* ==== BACKDROP ==== */
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease-in-out, visibility 0.6s ease-in-out;
+  z-index: 950;
+}
+
+.sidebar-backdrop.show {
+  opacity: 1;
+  visibility: visible;
+  display: block;
+}
+
+/* ==== BODY PADDING ==== */
+body {
+  transition: padding-left 0.6s ease-in-out, transform 0.6s ease-in-out;
+  padding-left: var(--sidebar-width);
+  overflow-x: hidden;
+}
+
+body.sidebar-collapsed {
+  padding-left: 0;
+}
+
+/* Encolher o dashboard quando o sidebar está aberto */
+.dashboard-container, .dashboard-v3 {
+  transition: all 0.6s ease-in-out;
+  width: 100%;
+}
+
+body:not(.sidebar-collapsed) .dashboard-container,
+body:not(.sidebar-collapsed) .dashboard-v3 {
+  width: calc(100vw - var(--sidebar-width) - 40px); /* Ajusta a largura para caber ao lado do sidebar */
+}
+
+@media (max-width: 900px) {
+  body {
+    padding-left: 0; /* Remove padding-left no mobile */
+  }
+}
+
+/* Encolher o dashboard quando o sidebar está aberto */
+.dashboard-container {
+  transition: margin-left 0.6s ease-in-out, width 0.6s ease-in-out;
+}
+
+body.sidebar-collapsed .dashboard-container {
+  margin-left: 0;
+  width: 100%;
+}
+
+/* ==== TOGGLE BUTTON ==== */
+.global-toggle {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1001;
+  background: var(--primary, #1f7a1f);
+  color: white;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+.global-toggle:hover {
+  background: var(--primary-dark, #145214);
+  transform: scale(1.05);
+}
+
+/* ==== MOBILE ==== */
+@media (max-width: 900px) {
+  /* Sidebar começa fechada */
+  .sidebar-wrapper {
+    transform: translateX(calc(-1 * var(--sidebar-width)));
+    width: var(--sidebar-width);
+    opacity: 1;
+    pointer-events: none;
+  }
+
+  /* Quando abre */
+  .sidebar-wrapper.open {
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  /* Corpo também desliza pra direita */
+  body.sidebar-open {
+    transform: translateX(var(--sidebar-width));
+    transition: transform 0.6s ease-in-out;
+    overflow: hidden; /* Impede scroll lateral ao abrir sidebar */
+  }
+
+  .sidebar-wrapper.closed {
+    transform: translateX(calc(-1 * var(--sidebar-width)));
+    pointer-events: none;
+  }
+
+  /* Remove o padding do mobile */
+  body {
+    padding-left: 0;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+  }
+  
+  /* Ajuste para o conteúdo não ser cortado no mobile */
+  .container, .full-width-container, .p-6 {
+    padding: 10px !important;
+    width: 100% !important;
+    overflow-x: hidden;
+  }
+  
+  /* Ajuste de títulos no mobile */
+  h1, h2 {
+    margin-left: 50px !important; /* Espaço para o botão toggle */
+    font-size: 1.2em !important;
+  }
+}

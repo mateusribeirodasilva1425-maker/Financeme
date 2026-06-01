@@ -1,0 +1,292 @@
+/*
+ * theme.vivid.css - Estilos de tema vívido para o FinanceME
+ * Comentário: Este arquivo define as variáveis de cor e os estilos básicos para o tema.
+ */
+
+/* Variáveis CSS (Cores) */
+:root{
+  /* Comentário: Cores base */
+  --c-black:#0D0D0D;
+  --c-green-1:#1B5E20;
+  --c-green-2:#2E7D32;
+  --c-green-accent:#4CAF50; /* Verde de destaque */
+  --c-slate:#1E1F29;
+  --c-gray:#E0E0E0;
+
+  /* Comentário: Mapeamento de variáveis para o tema */
+  --bg: var(--c-black); /* Fundo principal */
+  --text:#000000; /* Cor do texto (ajustado para preto para melhor contraste no tema claro) */
+  --muted:#247237; /* Cor para elementos secundários/silenciados */
+  --card:#8a8d8c; /* Cor de fundo dos cartões/painéis */
+  --accent:#ffffff; /* Cor de destaque primária (branco) */
+  --accent-2:#4CAF50; /* Cor de destaque secundária (verde) */
+  --border:rgba(255,255,255,.1); /* Cor da borda com transparência */
+  --ring:rgba(76,175,80,.4); /* Cor do anel/sombra para botões */
+}
+
+/* Estilo do Corpo da Página */
+body{
+  /* Comentário: Fundo com gradiente do preto para um tom mais escuro de verde/preto */
+  background:linear-gradient(180deg,var(--bg)0%,#111C14 100%);
+  color:var(--text); /* Cor do texto */
+  font-family:'Segoe UI',Tahoma,Verdana,sans-serif; /* Fonte padrão */
+  margin:0;padding:0; /* Remove margens e paddings padrão */
+}
+
+/* Estilo dos Cartões/Painéis */
+.card{
+  background:var(--card); /* Fundo do cartão */
+  border:1px solid var(--border); /* Borda sutil */
+  border-radius:16px; /* Cantos arredondados */
+  padding:20px; /* Espaçamento interno */
+  box-shadow:0 10px 28px rgba(0,0,0,.5); /* Sombra para profundidade */
+  margin-bottom:20px; /* Margem inferior */
+}
+/* Comentário: Efeito de hover para os cartões */
+.card:hover{
+  transform:translateY(-2px); /* Leve movimento para cima */
+  box-shadow:0 14px 34px rgba(0,0,0,.6); /* Sombra mais intensa */
+}
+
+/* Estilo dos Botões */
+.btn{
+  /* Comentário: Fundo com gradiente de branco para verde */
+  background:linear-gradient(90deg,var(--accent)0%,var(--accent-2)100%);
+  color:#fff; /* Cor do texto do botão */
+  border:none; /* Sem borda */
+  border-radius:14px; /* Cantos arredondados */
+  padding:12px 18px; /* Espaçamento interno */
+  cursor:pointer; /* Cursor de ponteiro */
+  font-weight:600; /* Fonte em negrito */
+  box-shadow:0 6px 20px var(--ring); /* Sombra/anel */
+  transition: filter 0.3s; /* Transição suave para o hover */
+}
+/* Comentário: Efeito de hover para os botões */
+.btn:hover{
+  filter:brightness(1.1); /* Aumenta o brilho */
+}
+
+/* Estilo do Relógio (se presente) */
+#clock{
+  font-size:1rem; /* Tamanho da fonte */
+  font-weight:600; /* Fonte em negrito */
+  padding:8px 12px; /* Espaçamento interno */
+  margin-top:20px; /* Margem superior */
+  background:rgb(0, 0, 0); /* Fundo preto */
+  border-radius:10px; /* Cantos arredondados */
+  display:inline-block; /* Permite que o fundo se ajuste ao conteúdo */
+  color: var(--c-gray); /* Cor do texto do relógio */
+}
+
+/* Estilo do Rodapé do Dashboard */
+footer.dashboard-footer{
+  text-align:center; /* Texto centralizado */
+  padding:20px; /* Espaçamento interno */
+  border-top:1px solid var(--border); /* Linha de separação superior */
+  margin-top:30px; /* Margem superior */
+}
+
+/* ================================================================================================================== */
+/* Estilos Comuns (Adicionados para garantir a funcionalidade e visibilidade) */
+/* ================================================================================================================== */
+
+/* Estilo para Títulos H1 */
+h1 {
+    color: var(--accent-2); /* Cor de destaque para títulos */
+    margin-left: 45px; /* Alinhamento com o conteúdo principal */
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+/* Estilo para o Container de Filtros */
+.filter-group-wrapper {
+    margin: 20px 45px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Estilo para o Grupo de Filtros */
+.filter-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05); /* Fundo levemente transparente */
+}
+
+/* Estilo para os Itens de Filtro */
+.filter-group > div {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Estilo para Labels */
+.filter-group label {
+    font-weight: 500;
+    color: var(--c-gray);
+    margin-bottom: 5px;
+}
+
+/* Estilo para Inputs e Selects */
+.filter-group input, .filter-group select {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--c-slate);
+    color: var(--c-gray);
+}
+
+/* Estilo para a Tabela de Listagem */
+.table-list {
+    width: calc(100% - 90px); /* Largura total menos as margens laterais */
+    margin: 20px 45px;
+    border-collapse: collapse;
+    background: var(--c-slate);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Estilo para o Cabeçalho da Tabela */
+.table-list thead {
+    background: var(--c-green-2);
+    color: white;
+}
+
+/* Estilo para Células do Cabeçalho */
+.table-list th {
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: 600;
+}
+
+/* Estilo para Linhas da Tabela */
+.table-list tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background-color 0.3s;
+}
+
+/* Estilo para Linhas da Tabela ao passar o mouse */
+.table-list tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Estilo para Células do Corpo */
+.table-list td {
+    padding: 10px 15px;
+    color: var(--c-gray);
+}
+
+/* Estilo para o Modal */
+#modalBackdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: none; /* Inicialmente oculto */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Estilo para o Conteúdo do Modal */
+#modal {
+    background: var(--c-slate);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+}
+
+/* Estilo para o Botão de Fechar do Modal */
+#modalCloseBtn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: var(--c-gray);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Estilo para o Título do Modal */
+#modalTitle {
+    color: var(--c-green-accent);
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+/* Estilo para Grupos de Formulário */
+.form-group {
+    margin-bottom: 15px;
+}
+
+/* Estilo para Labels do Formulário */
+.form-group label {
+    display: block;
+    color: var(--c-gray);
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+/* Estilo para Inputs e Selects do Formulário */
+#formTransaction input:not([type="hidden"]), #formTransaction select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--c-black);
+    color: var(--c-gray);
+    box-sizing: border-box;
+}
+
+/* Estilo para Botões de Ação do Modal */
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Estilo para Botão de Excluir (Perigo) */
+.btn-danger {
+    background: #dc3545;
+    box-shadow: 0 6px 20px rgba(220, 53, 69, 0.4);
+}
+.btn-danger:hover {
+    filter: brightness(1.1);
+}
+
+/* Estilo para Botão Secundário */
+.btn-secondary {
+    background: var(--c-gray);
+    color: var(--c-black);
+    box-shadow: none;
+}
+.btn-secondary:hover {
+    filter: brightness(0.9);
+}
+
+/* Estilo para Paginação */
+.pagination {
+    margin: 20px 45px;
+    color: var(--c-gray);
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Estilo para o Spinner de Carregamento */
+#loadingSpinner {
+    text-align: center;
+    color: var(--c-green-accent);
+    margin-top: 20px;
+}
